@@ -1,0 +1,204 @@
+Filename: CONTRIBUTING.md
+# How to Contribute
+Welcome! Thanks for contributing. This document is meant to help you get started -- not keep you from it. If you have any questions or if you find an error - email the developer mailing list and let us know!
+
+## Contents
+| -- [Developer mailing list](#developer-mailing-list)
+
+| -- [Project tree layout](#project-tree-layout)
+
+| -- [How to build an external application](#how-to-build-an-external-application)
+
+| -- [How to add to the library](#how-to-add-to-the-library)
+
+| -------[How to add a new class](#adding-a-new-class-to-an-existing-directory)
+
+|--------[How get a new directory to build](#how-get-a-new-directory-to-build)
+
+| -- [Work flow](#work-flow)
+
+|-------[Pull Request Protocol](#pull-request-protocol)
+
+|-- [Code Formatting](#code-formatting)
+
+|-------[When to format](#when-to-format)
+
+|-------[Pre-commit hook](#pre-commit-hook)
+
+|-------[How to format old changes](#how-to-format-old-changes)
+
+
+## Developer mailing list 
+
+[IBAMR-dev Google Group](https://groups.google.com/forum/#!forum/ibamr-dev)
+Join the developer group and post with any questions, problems, or suggestions you may have. Also and invaluble resource to search through for previous remedies to similar problems.
+
+## Project tree layout
+_Redacted and annotated_
+```
+ .
+ |-include
+ |---ibamr
+ |------(this is where all headers go for ibamr library classes)
+ |-lib
+ |---(this is where the Makefile.am lives that defines what is built with `make lib`)
+ |-m4
+ |---(macros the configure uses to find out how to link to petsc, libmesh, etc)
+ |-scripts
+ |----(scripts for development)
+ |-src
+ |---(this is the where the source code for the main library lives)
+ |-doc
+ |---(files related to Doxygen)
+ |-examples
+ |-------(examples are sorted by method used)
+ |-----------(several examples of each method each in their own directory)
+ |-tests
+ |---(these are likely depreciated)
+ |-config
+ |-ibtk
+ |---config
+ |---contrib
+ |-------(bundled boost -- only use if libMesh not enabled)
+ |-------(bundled Eigen)
+ |-------(bundled muparser)
+ |-------(bundled autotools)
+ |---examples
+ |---include
+ |---lib
+ |---src
+```
+
+## How to build an external application
+
+## How to add to the library
+If you are modifying code in existing files, there is no need to modify any of the make files. 
+
+### Adding a new class to an existing directory
+If you are adding a new class to an existing directory in `src`, you need to place the header with the class declaration in `include/ibamr/` and modify the `lib/Makefile.am` to build the new code with `make lib` is invoked in the build directory.
+
+Example:
+I'm going to add a new class called GreatUtility. It will be implemented in MyGreatUtility.cpp and availble to other developers via `#include "ibamr/GreatUtility.h"`
+
+It will be included in both 2D and 3D versions of the library, so I add it to the definition of `DIM_INDEPENDENT_SOURCES` in `lib/Makefile.am`
+
+```
+## Dimension-dependent libraries
+DIM_INDEPENDENT_SOURCES = \
+ # this is a very long list, somewhat alphabetized
+../src/navier_stokes/StaggeredStokesSolverManager.cpp \
+../src/navier_stokes/StokesBcCoefStrategy.cpp \
+../src/utilities/ConvectiveOperator.cpp \
+../src/utilities/MyGreatUtility.cpp
+``` 
+Additionally, I need to let it know where to find the header!
+```
+pkg_include_HEADERS += \
+ # this is a very long list, somewhat alphabetized
+../include/ibamr/AdvDiffCenteredConvectiveOperator.h \
+../include/ibamr/AdvDiffConvectiveOperatorManager.h \
+../include/ibamr/GreatUtility.h
+``` 
+
+`configure` defines some handy variables that we can use in the Makefile.am if need be. For example, I've realized that MyGreatUtility really only works if libMesh is enabled. I'll delete the line where I added it to `DIM_INDEPENDENT_SOURCES` and put it in a new place:
+```
+if LIBMESH_ENABLED
+  DIM_INDEPENDENT_SOURCES += \
+  ../src/IB/CIBFEMethod.cpp \
+  ../src/IB/IBFECentroidPostProcessor.cpp \
+   # this is a long list, somewhat alphabetized
+   ../src/utilities/MyGreatUtility.cpp
+```
+
+
+### How get a new directory to build
+In order to get a new directory to build, 
+
+## Work flow
+### Pull Request Protocol
+
+
+## Code Formatting
+`clang-format` is recommended as a tool to format your code to make sure to conform to the code-style that is used in the IBAMR project. Pre-commit hooks can be set up that check to see if you have formated the code in conformation to the standards set in `.clang-format`, located in the root directory of IBAMR. 
+
+### When to format
+Incremental clang-formatting of changes at each commit made by the developer in question is reccommended -- this can be acheived by running clang-format via git, in which case changes are only applied to files changed on this commit.
+Example:
+```
+me@mymachine - $ git status
+On branch my_clang_format_example
+Changes to be committed:
+  (use "git reset HEAD <file>..." to unstage)
+
+	new file:   changes.cpp
+
+$ git diff HEAD
+      1 diff --git a/changes.cpp b/changes.cpp
+      2 new file mode 100644
+      3 index 0000000..27fb79b
+      4 --- /dev/null
+      5 +++ b/changes.cpp
+      6 @@ -0,0 +1,3 @@
+      7 +int main {
+      8 +    return 0;
+      9 +}
+
+```
+Here, I have added a new file and written some code that does not conform to desired standards.
+
+This can be rectified by running clang-format through git:
+```
+$ git clang-format --extensions=C,c,cpp,h
+changed files:
+    changes.cpp
+me@mymachine - $ git diff
+      1 diff --git a/changes.cpp b/changes.cpp
+      2 index 27fb79b..9ad97c2 100644
+      3 --- a/changes.cpp
+      4 +++ b/changes.cpp
+      5 @@ -1,3 +1,4 @@
+      6 -int main {
+      7 +int main
+      8 +{
+      9      return 0;
+     10  }
+```
+
+Now the changed portions of files will conform to the standards defined in the .clang-format file.
+
+### Pre-commit hook
+If you, like many people, need a reminder to perform this operation, it is possible to set up pre-commit hooks to force you to do so. if `clang-format` is the name of your clang-format, a script to set up this pre-commit hook is availble in the `scripts/` directory.
+
+NOTE: This script will create a file, `.git/hooks/pre-commit` . It may require some modification to work in your environment 
+```
+me@mymachine - $ ./scripts/setup_clang_format_precommit_hook.sh 
+me@mymachine - $ ls .git/hooks/pre-commit
+
+.git/hooks/pre-commit
+```
+
+
+### How to format old changes
+So, you've made alot of changes and have forgotten to keep up with your formatting. All is not lost! See `scripts/reformat.sh` for an example of how to search for files that you would like to format. 
+
+In general, to apply changes to an entire file invoke clang-format as follows:
+
+```
+me@mymachine - $ clang-format -i -style=file $FILENAME 
+```
+
+## Code Style
+Here are detailed some items of interest:
+_shown are git diffs from code that was formatted after committed_
+
+- Curly Braces:
+        - Should be on their own line:   `BreakBeforeBraces: Allman`
+        
+- Various white space considerations: 
+        - Return type on seperate line, above declaration:  `PenaltyReturnTypeOnItsOwnLine: 60`
+        - Spaces around operators: `SpaceBeforeAssignmentOperators: true`
+
+- Includes in alphebetical order within a group (i.e. within any block seperated by new lines, a group of includes should be in alphabetical order)
+
+- Constructors should be all on one line, or each argument on its own line
+`ConstructorInitializerAllOnOneLineOrOnePerLine: true`
