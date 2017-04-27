@@ -1,6 +1,8 @@
 # How to Contribute
 Welcome! Thanks for contributing. This document is meant to help you get started -- not keep you from it. If you have any questions or if you find an error - email the developer mailing list and let us know!
 
+> Note: This document is a work in progress, please direct any unanswered questions to the mailing list
+
 ## Contents
 * [Developer mailing list](#developer-mailing-list)
 
@@ -225,10 +227,10 @@ Here are detailed some items of interest: _items are shown with matching specifi
         - Should be on their own line:   `BreakBeforeBraces: Allman`
         
 - Various white space considerations: 
-        - Return type on seperate line, above declaration:  `PenaltyReturnTypeOnItsOwnLine: 60`
+        - Return type on separate line, above declaration:  `PenaltyReturnTypeOnItsOwnLine: 60`
         - Spaces around operators: `SpaceBeforeAssignmentOperators: true`
 
-- Includes in alphebetical order within a group (i.e. within any block seperated by new lines, a group of includes should be in alphabetical order)
+- Includes in alphabetical order within a group (i.e. within any block separated by new lines, a group of includes should be in alphabetical order)
 
 - Constructors should be all on one line, or each argument on its own line
 `ConstructorInitializerAllOnOneLineOrOnePerLine: true`
