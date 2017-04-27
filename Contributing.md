@@ -24,6 +24,8 @@ Welcome! Thanks for contributing. This document is meant to help you get started
 
 * [How to format old changes](#how-to-format-old-changes)
 
+* [Code Style](#code-style)
+
 
 ## Developer mailing list 
 
