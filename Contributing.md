@@ -30,12 +30,12 @@ Welcome! Thanks for contributing. This document is meant to help you get started
 
 [IBAMR-dev Google Group](https://groups.google.com/forum/#!forum/ibamr-dev)
 
-Join the developer group and post with any questions, problems, or suggestions you may have. Also and invaluble resource to search through for previous remedies to similar problems.
+Join the developer group and post with any questions, problems, or suggestions you may have. The mailing list is also an invaluable resource to search through for previous remedies to similar problems.
 
 ## Work flow
 Members of the IBAMR organization on GitHub may be assigned a branch of the main repository. If this is not the case, you may create a [fork](https://help.github.com/articles/fork-a-repo/). Also see [GitHub Guide to Forking](https://guides.github.com/activities/forking/).
 
-In general, IBAMR developers are working towards a workflow inspired by the [giflow](https://www.atlassian.com/git/tutorials/comparing-workflows#gitflow-workflow) workflow ([additional reading](https://guides.github.com/introduction/flow/)). One primary difference is we do not maintain distinct `master` and `dev` branches. 
+In general, IBAMR developers are working towards a work flow inspired by the [giflow](https://www.atlassian.com/git/tutorials/comparing-workflows#gitflow-workflow) work flow ([additional reading](https://guides.github.com/introduction/flow/)). One primary difference is we do not maintain distinct `master` and `dev` branches. 
 
 There are plans to begin official releases that will be packaged and distributed as compressed archives (.tar.gz).
 
@@ -148,10 +148,10 @@ if LIBMESH_ENABLED
 > TODO
 
 ## Code Formatting
-`clang-format` is recommended as a tool to format your code to make sure to conform to the code-style that is used in the IBAMR project. Pre-commit hooks can be set up that check to see if you have formated the code in conformation to the standards set in `.clang-format`, located in the root directory of IBAMR. 
+`clang-format` is recommended as a tool to format your code to make sure to conform to the code-style that is used in the IBAMR project. Pre-commit hooks can be set up that check to see if you have formatted the code in conformation to the standards set in `.clang-format`, located in the root directory of IBAMR. 
 
 ### When to format
-Incremental clang-formatting of changes at each commit made by the developer in question is reccommended -- this can be acheived by running clang-format via git, in which case changes are only applied to files changed on this commit.
+Incremental clang-formatting of changes at each commit made by the developer in question is recommended -- this can be achieved by running clang-format via git, in which case changes are only applied to files changed on this commit.
 Example:
 ```
 me@mymachine - $ git status
@@ -196,7 +196,7 @@ me@mymachine - $ git diff
 Now the changed portions of files will conform to the standards defined in the .clang-format file.
 
 ### Pre-commit hook
-If you, like many people, need a reminder to perform this operation, it is possible to set up pre-commit hooks to force you to do so. if `clang-format` is the name of your clang-format, a script to set up this pre-commit hook is availble in the `scripts/` directory.
+If you, like many people, need a reminder to perform this operation, it is possible to set up pre-commit hooks to force you to do so. if `clang-format` is the name of your clang-format, a script to set up this pre-commit hook is available in the `scripts/` directory.
 
 NOTE: This script will create a file, `.git/hooks/pre-commit` . 
 It may require some modification to work in your environment.
@@ -210,7 +210,7 @@ me@mymachine - $ ls .git/hooks/pre-commit
 
 ### How to format old changes
 If you have already committed changes that are not formatted,  see `scripts/reformat.sh` for an example of how to search for files that you would like to format. 
-> Note: It is prefereable that you only format files related to your changes to avoid churn in otherwise unchanged files. For example, different versions of clang-format can treat the alphabetization of #include statements differently.
+> Note: It is preferable that you only format files related to your changes to avoid churn in otherwise unchanged files. For example, different versions of clang-format can treat the alphabetization of #include statements differently.
 
 In general, to apply changes to an entire file invoke clang-format as follows:
 
