@@ -5,6 +5,8 @@ Welcome! Thanks for contributing. This document is meant to help you get started
 ## Contents
 * [Developer mailing list](#developer-mailing-list)
 
+* [Work flow](#work-flow) (includes pull request protocol)
+
 * [Project tree layout](#project-tree-layout)
 
 * [How to build an external application](#how-to-build-an-external-application)
@@ -13,10 +15,6 @@ Welcome! Thanks for contributing. This document is meant to help you get started
 * [How to add a new class](#adding-a-new-class-to-an-existing-directory)
 
 * [How get a new directory to build](#how-get-a-new-directory-to-build)
-
-* [Work flow](#work-flow)
-
-* [Pull Request Protocol](#pull-request-protocol)
 
 * [Code Formatting](#code-formatting)
 
@@ -31,6 +29,35 @@ Welcome! Thanks for contributing. This document is meant to help you get started
 
 [IBAMR-dev Google Group](https://groups.google.com/forum/#!forum/ibamr-dev)
 Join the developer group and post with any questions, problems, or suggestions you may have. Also and invaluble resource to search through for previous remedies to similar problems.
+
+## Work flow
+Members of the IBAMR organization on GitHub may be assigned a branch of the main repository. If this is not the case, you may create a [fork](https://help.github.com/articles/fork-a-repo/). Also see [GitHub Guide to Forking](https://guides.github.com/activities/forking/).
+
+In general, IBAMR developers are working towards a workflow inspired by the [giflow](https://www.atlassian.com/git/tutorials/comparing-workflows#gitflow-workflow) workflow ([additional reading](https://guides.github.com/introduction/flow/). One primary difference is we do not maintain distinct `master` and `dev` branches. 
+
+There are plans to begin official releases that will be packaged and distributed as compressed archives (.tar.gz).
+
+Due to the fact that many changes may occur on master while a developer is working on their branch, it is recommended that the developer rebase their branch onto master before making a pull request.
+
+In summary:
+## Git 'Rebase Feature Branch Commits' Workflow
+
+    Summary: work from a 'feature' branch, but 'rebase' commits before merge
+
+    *Clone the remote repo and creates a feature branch
+    > For example git checkout -b myusername/update-strain-rate
+    *Commits are made to the feature branch locally
+    *The feature branch should be pushed to the remote regularly
+    *Feature branch may be shared by other developers
+    *Once ready for pull-request to merge into master feature branch commits are rebased (git rebase -i master) into single commit onto tip of master.
+    * Pull request is made
+
+> Note: Rebasing is useful, but has its dangers. Do not rebase a branch and push it to the remote without notifying other developers that have a copy of the branch that you are re-writing history.
+
+### Resources related to git:
+(Pull Requests)[https://www.atlassian.com/git/tutorials/making-a-pull-request]
+(All the Atlassian Git tutorials)[https://www.atlassian.com/git/tutorials]
+(Re-writing history)[https://git-scm.com/book/en/v2/Git-Tools-Rewriting-History]
 
 ## Project tree layout
 _Redacted and annotated_
@@ -112,14 +139,6 @@ if LIBMESH_ENABLED
 ### How get a new directory to build
 In order to get a new directory to build, 
 
-## Work flow
-Members of the IBAMR organization on GitHub may be assigned a branch of the main repository. If this is not the case, you may create a [fork](https://help.github.com/articles/fork-a-repo/).
-
-#### Additional resources on how to create and maintain your fork:
-[GitHub Guide to Forking](https://guides.github.com/activities/forking/)
-### Pull Request Protocol
->#TODO
-
 ## Code Formatting
 `clang-format` is recommended as a tool to format your code to make sure to conform to the code-style that is used in the IBAMR project. Pre-commit hooks can be set up that check to see if you have formated the code in conformation to the standards set in `.clang-format`, located in the root directory of IBAMR. 
 
@@ -182,7 +201,8 @@ me@mymachine - $ ls .git/hooks/pre-commit
 
 
 ### How to format old changes
-So, you've made a lot of changes and have forgotten to keep up with your formatting. All is not lost! See `scripts/reformat.sh` for an example of how to search for files that you would like to format. 
+If you have already committed changes that are not formatted,  see `scripts/reformat.sh` for an example of how to search for files that you would like to format. 
+> Note: It is prefereable that you only format files related to your changes to avoid churn in otherwise unchanged files. For example, different versions of clang-format can treat the alphabetization of #include statements differently.
 
 In general, to apply changes to an entire file invoke clang-format as follows:
 
@@ -192,7 +212,6 @@ me@mymachine - $ clang-format -i -style=file $FILENAME
 
 ## Code Style
 Here are detailed some items of interest:
-_shown are git diffs from code that was formatted after committed_
 
 - Curly Braces:
         - Should be on their own line:   `BreakBeforeBraces: Allman`
