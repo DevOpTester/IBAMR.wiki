@@ -41,23 +41,28 @@ Due to the fact that many changes may occur on master while a developer is worki
 
 In summary:
 ## Git 'Rebase Feature Branch Commits' Workflow
+Summary: work from a 'feature' branch, but 'rebase' commits before merge
 
-    Summary: work from a 'feature' branch, but 'rebase' commits before merge
+*Clone the remote repo and creates a feature branch
 
-    *Clone the remote repo and creates a feature branch
-    > For example git checkout -b myusername/update-strain-rate
-    *Commits are made to the feature branch locally
-    *The feature branch should be pushed to the remote regularly
-    *Feature branch may be shared by other developers
-    *Once ready for pull-request to merge into master feature branch commits are rebased (git rebase -i master) into single commit onto tip of master.
-    * Pull request is made
+> For example git checkout -b myusername/update-strain-rate
+
+*Commits are made to the feature branch locally
+*The feature branch should be pushed to the remote regularly
+*Feature branch may be shared by other developers
+*Once ready for pull-request to merge into master feature branch commits are rebased (git rebase -i master) into single commit onto tip of master.
+* Pull request is made
+* Reviewers request changes
+* Once changes are made, pull request can be merged
 
 > Note: Rebasing is useful, but has its dangers. Do not rebase a branch and push it to the remote without notifying other developers that have a copy of the branch that you are re-writing history.
 
 ### Resources related to git:
-(Pull Requests)[https://www.atlassian.com/git/tutorials/making-a-pull-request]
-(All the Atlassian Git tutorials)[https://www.atlassian.com/git/tutorials]
-(Re-writing history)[https://git-scm.com/book/en/v2/Git-Tools-Rewriting-History]
+[Pull Requests](https://www.atlassian.com/git/tutorials/making-a-pull-request)
+
+[All the Atlassian Git tutorials](https://www.atlassian.com/git/tutorials)
+
+[Re-writing history](https://git-scm.com/book/en/v2/Git-Tools-Rewriting-History)
 
 ## Project tree layout
 _Redacted and annotated_
