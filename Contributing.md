@@ -171,7 +171,8 @@ Now the changed portions of files will conform to the standards defined in the .
 ### Pre-commit hook
 If you, like many people, need a reminder to perform this operation, it is possible to set up pre-commit hooks to force you to do so. if `clang-format` is the name of your clang-format, a script to set up this pre-commit hook is availble in the `scripts/` directory.
 
-NOTE: This script will create a file, `.git/hooks/pre-commit` . It may require some modification to work in your environment 
+NOTE: This script will create a file, `.git/hooks/pre-commit` . 
+It may require some modification to work in your environment.
 ```
 me@mymachine - $ ./scripts/setup_clang_format_precommit_hook.sh 
 me@mymachine - $ ls .git/hooks/pre-commit
@@ -181,7 +182,7 @@ me@mymachine - $ ls .git/hooks/pre-commit
 
 
 ### How to format old changes
-So, you've made alot of changes and have forgotten to keep up with your formatting. All is not lost! See `scripts/reformat.sh` for an example of how to search for files that you would like to format. 
+So, you've made a lot of changes and have forgotten to keep up with your formatting. All is not lost! See `scripts/reformat.sh` for an example of how to search for files that you would like to format. 
 
 In general, to apply changes to an entire file invoke clang-format as follows:
 
