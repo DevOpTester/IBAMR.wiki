@@ -3,29 +3,28 @@ Filename: CONTRIBUTING.md
 Welcome! Thanks for contributing. This document is meant to help you get started -- not keep you from it. If you have any questions or if you find an error - email the developer mailing list and let us know!
 
 ## Contents
-| -- [Developer mailing list](#developer-mailing-list)
+* [Developer mailing list](#developer-mailing-list)
 
-| -- [Project tree layout](#project-tree-layout)
+* [Project tree layout](#project-tree-layout)
 
-| -- [How to build an external application](#how-to-build-an-external-application)
+* [How to build an external application](#how-to-build-an-external-application)
 
-| -- [How to add to the library](#how-to-add-to-the-library)
+* [How to add to the library](#how-to-add-to-the-library)
+* [How to add a new class](#adding-a-new-class-to-an-existing-directory)
 
-| -------[How to add a new class](#adding-a-new-class-to-an-existing-directory)
+* [How get a new directory to build](#how-get-a-new-directory-to-build)
 
-|--------[How get a new directory to build](#how-get-a-new-directory-to-build)
+* [Work flow](#work-flow)
 
-| -- [Work flow](#work-flow)
+* [Pull Request Protocol](#pull-request-protocol)
 
-|-------[Pull Request Protocol](#pull-request-protocol)
+* [Code Formatting](#code-formatting)
 
-|-- [Code Formatting](#code-formatting)
+* [When to format](#when-to-format)
 
-|-------[When to format](#when-to-format)
+* [Pre-commit hook](#pre-commit-hook)
 
-|-------[Pre-commit hook](#pre-commit-hook)
-
-|-------[How to format old changes](#how-to-format-old-changes)
+* [How to format old changes](#how-to-format-old-changes)
 
 
 ## Developer mailing list 
@@ -110,12 +109,14 @@ if LIBMESH_ENABLED
    ../src/utilities/MyGreatUtility.cpp
 ```
 
-
 ### How get a new directory to build
 In order to get a new directory to build, 
 
 ## Work flow
->#TODO
+Members of the IBAMR organization on GitHub may be assigned a branch of the main repository. If this is not the case, you may create a [fork](https://help.github.com/articles/fork-a-repo/).
+
+#### Additional resources on how to create and maintain your fork:
+[GitHub Guide to Forking](https://guides.github.com/activities/forking/)
 ### Pull Request Protocol
 >#TODO
 
