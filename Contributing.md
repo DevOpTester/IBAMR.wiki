@@ -44,7 +44,7 @@ In summary:
 ### Git 'Rebase Feature Branch Commits' Workflow
 Summary: work from a 'feature' branch, but 'rebase' commits before merge
 
-*Clone the remote repo and create a feature branch
+* Clone the remote repo and create a feature branch
 
 > For example git checkout -b myusername/update-strain-rate
 
