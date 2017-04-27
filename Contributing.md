@@ -28,6 +28,7 @@ Welcome! Thanks for contributing. This document is meant to help you get started
 ## Developer mailing list 
 
 [IBAMR-dev Google Group](https://groups.google.com/forum/#!forum/ibamr-dev)
+
 Join the developer group and post with any questions, problems, or suggestions you may have. Also and invaluble resource to search through for previous remedies to similar problems.
 
 ## Work flow
@@ -40,17 +41,17 @@ There are plans to begin official releases that will be packaged and distributed
 Due to the fact that many changes may occur on master while a developer is working on their branch, it is recommended that the developer rebase their branch onto master before making a pull request.
 
 In summary:
-## Git 'Rebase Feature Branch Commits' Workflow
+### Git 'Rebase Feature Branch Commits' Workflow
 Summary: work from a 'feature' branch, but 'rebase' commits before merge
 
-*Clone the remote repo and creates a feature branch
+*Clone the remote repo and create a feature branch
 
 > For example git checkout -b myusername/update-strain-rate
 
-*Commits are made to the feature branch locally
-*The feature branch should be pushed to the remote regularly
-*Feature branch may be shared by other developers
-*Once ready for pull-request to merge into master feature branch commits are rebased (git rebase -i master) into single commit onto tip of master.
+* Commits are made to the feature branch locally
+* The feature branch should be pushed to the remote regularly
+* Feature branch may be shared by other developers
+* Once ready for pull-request to merge into master feature branch commits are rebased (git rebase -i master) into single commit onto tip of master.
 * Pull request is made
 * Reviewers request changes
 * Once changes are made, pull request can be merged
