@@ -34,7 +34,7 @@ Join the developer group and post with any questions, problems, or suggestions y
 ## Work flow
 Members of the IBAMR organization on GitHub may be assigned a branch of the main repository. If this is not the case, you may create a [fork](https://help.github.com/articles/fork-a-repo/). Also see [GitHub Guide to Forking](https://guides.github.com/activities/forking/).
 
-In general, IBAMR developers are working towards a workflow inspired by the [giflow](https://www.atlassian.com/git/tutorials/comparing-workflows#gitflow-workflow) workflow ([additional reading](https://guides.github.com/introduction/flow/). One primary difference is we do not maintain distinct `master` and `dev` branches. 
+In general, IBAMR developers are working towards a workflow inspired by the [giflow](https://www.atlassian.com/git/tutorials/comparing-workflows#gitflow-workflow) workflow ([additional reading](https://guides.github.com/introduction/flow/)). One primary difference is we do not maintain distinct `master` and `dev` branches. 
 
 There are plans to begin official releases that will be packaged and distributed as compressed archives (.tar.gz).
 
