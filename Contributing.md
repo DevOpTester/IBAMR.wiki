@@ -1,4 +1,3 @@
-Filename: CONTRIBUTING.md
 # How to Contribute
 Welcome! Thanks for contributing. This document is meant to help you get started -- not keep you from it. If you have any questions or if you find an error - email the developer mailing list and let us know!
 
@@ -220,7 +219,7 @@ me@mymachine - $ clang-format -i -style=file $FILENAME
 ```
 
 ## Code Style
-Here are detailed some items of interest:
+Here are detailed some items of interest: _items are shown with matching specification present in .clang-format_
 
 - Curly Braces:
         - Should be on their own line:   `BreakBeforeBraces: Allman`
