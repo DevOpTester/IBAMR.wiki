@@ -143,7 +143,7 @@ if LIBMESH_ENABLED
 ```
 
 ### How get a new directory to build
-In order to get a new directory to build, 
+> TODO
 
 ## Code Formatting
 `clang-format` is recommended as a tool to format your code to make sure to conform to the code-style that is used in the IBAMR project. Pre-commit hooks can be set up that check to see if you have formated the code in conformation to the standards set in `.clang-format`, located in the root directory of IBAMR. 
