@@ -45,7 +45,7 @@ After making changes, push this branch to DevOpTester/IBAMR
 $ git push origin my_user_name/feature_branch
 ```
 
-If you are feeling uncertain, do a dry run before pushing!! This can be acheived with the `-n` flag (equivalent to `--dry-run`
+If you are feeling uncertain, do a dry run before pushing!! This can be acheived with the `-n` flag (equivalent to `--dry-run`)
 Example: 
 ```
 $ git push origin my_user_name/feature_branch -n
